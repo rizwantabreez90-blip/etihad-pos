@@ -31,7 +31,7 @@ nav a.fab i{width:54px;height:54px;margin:-26px auto 2px;border-radius:50%;backg
 .bar{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--pr);color:#fff;padding:13px 16px;border-radius:14px;display:flex;justify-content:space-between;font-weight:700;z-index:4;box-shadow:0 6px 20px #0004}
 #md,#lk{display:none;position:fixed;inset:0;background:rgba(8,12,30,.6);z-index:9;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 12px 30px}
 .sheet{background:var(--cd);border-radius:20px;padding:16px;max-width:480px;margin:0 auto}
-#lk{background:var(--pr);z-index:20;text-align:center;color:#fff}#lk input{max-width:260px;text-align:center;font-size:17px;margin:8px auto;display:block}
+#lc{display:none;position:fixed;inset:0;z-index:40;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;text-align:center;padding:30px 24px}#lc p{max-width:320px;margin:10px auto;line-height:1.5}#lk{background:var(--pr);z-index:20;text-align:center;color:#fff}#lk input{max-width:260px;text-align:center;font-size:17px;margin:8px auto;display:block}
 #to{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:30;display:none;font-size:14px}
 #rcpt{width:72mm;max-width:100%;margin:0 auto 12px;font:12.5px/1.45 -apple-system,system-ui,sans-serif;color:#000;background:#fff;border-radius:10px;padding:12px 10px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
 #rcpt .c{text-align:center}#rcpt .sn{font-size:15px;font-weight:900;letter-spacing:.5px;white-space:nowrap;margin-top:2px}#rcpt .sd{font-size:11.5px}#rcpt .ttl{display:inline-block;margin-top:6px;border:1.5px solid #000;border-radius:20px;padding:1px 12px;font-weight:800;font-size:12px;letter-spacing:1px}
@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:6px}
 @page{size:80mm auto;margin:2mm}
 </style></head><body>
 <header><div class=lg><svg width=24 height=24 viewBox="0 0 24 24"><path fill="#ffb020" d="M13.5 1 4 14h6l-2 9 11-14h-6.500z"/></svg></div><div><b>Etihad Electric Store</b><small>Jinnah Flyover, Sialkot · 03070430350</small></div></header>
-<main id=m></main><footer>Developed by Ahmad Qazafi</footer><div id=md></div><div id=lk style="display:block"></div><div id=to></div><nav id=nv></nav>
+<main id=m></main><footer>Developed by Shahzaman</footer><div id=md></div><div id=lk style="display:block"></div><div id=lc style="display:block"><div style="margin-top:22vh;opacity:.85">Checking license...</div></div><div id=to></div><nav id=nv></nav>
 <script>
 const K='etihad_pos_v2';
 let D=JSON.parse(localStorage.getItem(K)||'null')||{p:[],c:['General'],v:[],u:[],s:[],r:[],x:[],vp:[],h:[],cl:[],n:1,rn:1,set:{pin:'',lo:5,theme:'auto'}};
@@ -77,7 +77,7 @@ function show(t){if(GATED.includes(t)){if(!adm())return needAdmin(()=>show(t));a
 $('#m').innerHTML=({home,bill,stock,cust:custv,more,rep,bills,exp,vend,set})[t]();window.scrollTo(0,0);if(t=='bill'){bl();rc()}if(t=='stock')pl();if(t=='bills')bills2()}
 function sheet(h){$('#md').innerHTML=`<div class=sheet>${h}</div>`;$('#md').style.display='block'}
 const closeS=()=>$('#md').style.display='none';
-const doc=h=>sheet(`<div id=rcpt>${h}<div class=dl></div><div class="c sd"><b>Developed by Ahmad Qazafi</b></div></div><div class="r nop"><button onclick=closeS()>Close</button><button class=b1 onclick=print()>Print 80mm</button></div>`);
+const doc=h=>sheet(`<div id=rcpt>${h}<div class=dl></div><div class="c sd"><b>Developed by Shahzaman</b></div></div><div class="r nop"><button onclick=closeS()>Close</button><button class=b1 onclick=print()>Print 80mm</button></div>`);
 const BOLT='<svg width=30 height=30 viewBox="0 0 24 24"><path fill="#000" d="M13.5 1 4 14h6l-2 9 11-14h-6.5z"/></svg>';
 const head=t=>`<div class=c>${BOLT}<div class=sn>ETIHAD ELECTRIC STORE</div><div class=sd>Jinnah Flyover, Sialkot</div><div class=sd>Phone / WhatsApp: 0307 0430350</div>${t?`<div class=ttl>${t}</div>`:''}</div><div class=dl></div>`;
 const rr=(a,b,c)=>`<div class="rr ${c||''}"><span>${a}</span><span>${b}</span></div>`;
@@ -187,7 +187,7 @@ function prep(){const a=stats(rp.v);doc(head((rp.k=='d'?'DAY END':'MONTH END')+'
 /* ---- settings ---- */
 function set(){return `<h3>Settings</h3><div class=card><div class=row><span>Login</span><span class=mu>Fixed (developer set)</span></div><div class=row><span>Low-stock alert (pieces)</span><input type=number inputmode=numeric value="${D.set.lo}" style="width:80px" onchange="D.set.lo=+this.value||0;save()"></div><div class=row><span>Theme</span><button class=b3 onclick="D.set.theme={auto:'light',light:'dark',dark:'auto'}[D.set.theme];document.documentElement.dataset.t=D.set.theme;save();show('set')">${D.set.theme}</button></div></div>
 <div class=card><h3>Backup</h3><p class=mu>Only the latest 6 months of data are kept (bills with unpaid credit are never removed). Please export a backup once a week.</p><div class=r><button onclick=bk()>Export backup</button><button onclick="$('#fi').click()">Import backup</button></div><input type=file id=fi accept=".json" style="display:none" onchange=imp(this)></div>
-<button class="bd w" onclick="if(confirm('ALL data will be erased!')&&confirm('Are you sure? Export a backup first.')){localStorage.removeItem(K);location.reload()}">Erase all data</button><footer>Etihad POS v2 · Developed by Ahmad Qazafi</footer>`}
+<button class="bd w" onclick="if(confirm('ALL data will be erased!')&&confirm('Are you sure? Export a backup first.')){localStorage.removeItem(K);location.reload()}">Erase all data</button><footer>Etihad POS v2 · Developed by Shahzaman</footer>`}
 function bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='etihad-pos-backup-'+ymd()+'.json';a.click()}
 function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.p||!x.s)throw 0;if(confirm('This will replace all current data. Continue?')){D=x;save();show('home')}}catch(e){alert('Invalid backup file')}};r.readAsText(f)}
 const UH='222eccb4d28280ef1425d98c8f46429d2373ef2987f753663e531b9b8b3e8e9b',AH='ccded41e030f09858e68c18357f0d75a9b20da4bb77cad9997ee366c9755ec66';
@@ -196,6 +196,21 @@ let tries=0,wait=0,away=0;
 function lock(){sessionStorage.removeItem('ea');adminUntil=0;const e=$('#lk');e.style.display='block';e.innerHTML='<div style="margin-top:12vh"><svg width=56 height=56 viewBox="0 0 24 24"><path fill="#ffb020" d="M13.5 1 4 14h6l-2 9 11-14h-6.500z"/></svg><h2>Etihad Electric Store</h2><p style="opacity:.8">Please login</p><input id=lu placeholder=Username autocapitalize=none autocorrect=off autocomplete=off><input id=lp type=password placeholder=Password onkeydown="if(event.key==\'Enter\')login()"><button class=b1 onclick=login() style="margin-top:10px;padding:13px 50px">Login</button><p id=le style="color:#ffd0cb"></p></div>'}
 async function login(){const m=$('#le');if(Date.now()<wait)return m.textContent='Too many attempts. Try again in ('+Math.ceil((wait-Date.now())/1000)+'s)';
 const h=await sha($('#lu').value.trim().toLowerCase().replace(/\s+/g,' ')+'|'+$('#lp').value);if(h==UH){sessionStorage.setItem('ea',1);$('#lk').style.display='none';$('#lk').innerHTML='';tries=0}else{m.textContent='Incorrect username or password';if(++tries>=5){wait=Date.now()+30000;tries=0}}}
+
+const GRACE=7*864e5;
+async function lic(){let L=null;try{L=JSON.parse(localStorage.getItem('etihad_lic'))}catch(e){}
+let now=Date.now(),prev=L?L.s||0:0,on=0;
+try{const r=await fetch('license.json?t='+now,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();now=new Date(r.headers.get('date')||now).getTime()||now;on=1;L={a:j.active!==false,u:j.until||'',m:j.message||'',c:now,s:now}}catch(e){}
+let bad='';
+if(!L)bad='Please connect to the internet once to verify your license.';
+else if(!L.a)bad=L.m||'This license has been deactivated.';
+else if(L.u&&ymd(new Date(now))>L.u)bad=L.m||'The trial period has ended.';
+else if(!on&&now-L.c>GRACE)bad='Please connect to the internet to verify your license.';
+else if(!on&&now<prev-864e5)bad='The device date looks incorrect. Please correct it and connect to the internet.';
+if(L&&(!bad||on)){L.s=Math.max(prev,now);localStorage.setItem('etihad_lic',JSON.stringify(L))}
+const e=$('#lc');if(!bad){e.style.display='none';return}
+e.style.display='block';e.innerHTML='<div style="margin-top:14vh"><svg width=56 height=56 viewBox="0 0 24 24"><path fill="#ffb020" d="M13.5 1 4 14h6l-2 9 11-14h-6.5z"/></svg><h2>Etihad POS</h2><p>'+esc(bad)+'</p><button class=b1 onclick="lic()" style="padding:13px 40px;margin:8px">Try again</button><br><button onclick="bk()" style="margin:8px">Export my data backup</button></div>'}
+lic();
 show('home');if(!sessionStorage.getItem('ea'))lock();else $('#lk').style.display='none';
-document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>300000&&!$('#lp'))lock()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else{lic();if(away&&Date.now()-away>300000&&!$('#lp'))lock()}});
 </script></body></html>
