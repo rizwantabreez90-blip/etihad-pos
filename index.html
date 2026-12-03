@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:6px}
 @page{size:80mm auto;margin:2mm}
 </style></head><body>
 <header><div class=lg><svg width=24 height=24 viewBox="0 0 24 24"><path fill="#ffb020" d="M13.5 1 4 14h6l-2 9 11-14h-6.500z"/></svg></div><div><b>Etihad Electric Store</b><small>Jinnah Flyover, Sialkot · 03070430350</small></div></header>
-<main id=m></main><footer>Developed by Shahzaman</footer><div id=md></div><div id=lk style="display:block"></div><div id=lc style="display:block"><div style="margin-top:22vh;opacity:.85">Checking license...</div></div><div id=to></div><nav id=nv></nav>
+<main id=m></main><footer>Developed by Ahmad Qazafi</footer><div id=md></div><div id=lk style="display:block"></div><div id=lc style="display:block"><div style="margin-top:22vh;opacity:.85">Checking license...</div></div><div id=to></div><nav id=nv></nav>
 <script>
 const K='etihad_pos_v2';
 let D=JSON.parse(localStorage.getItem(K)||'null')||{p:[],c:['General'],v:[],u:[],s:[],r:[],x:[],vp:[],h:[],cl:[],n:1,rn:1,set:{pin:'',lo:5,theme:'auto'}};
@@ -77,7 +77,7 @@ function show(t){if(GATED.includes(t)){if(!adm())return needAdmin(()=>show(t));a
 $('#m').innerHTML=({home,bill,stock,cust:custv,more,rep,bills,exp,vend,set})[t]();window.scrollTo(0,0);if(t=='bill'){bl();rc()}if(t=='stock')pl();if(t=='bills')bills2()}
 function sheet(h){$('#md').innerHTML=`<div class=sheet>${h}</div>`;$('#md').style.display='block'}
 const closeS=()=>$('#md').style.display='none';
-const doc=h=>sheet(`<div id=rcpt>${h}<div class=dl></div><div class="c sd"><b>Developed by Shahzaman</b></div></div><div class="r nop"><button onclick=closeS()>Close</button><button class=b1 onclick=print()>Print 80mm</button></div>`);
+const doc=h=>sheet(`<div id=rcpt>${h}<div class=dl></div><div class="c sd"><b>Developed by Ahmad Qazafi</b></div></div><div class="r nop"><button onclick=closeS()>Close</button><button class=b1 onclick=print()>Print 80mm</button></div>`);
 const BOLT='<svg width=30 height=30 viewBox="0 0 24 24"><path fill="#000" d="M13.5 1 4 14h6l-2 9 11-14h-6.5z"/></svg>';
 const head=t=>`<div class=c>${BOLT}<div class=sn>ETIHAD ELECTRIC STORE</div><div class=sd>Jinnah Flyover, Sialkot</div><div class=sd>Phone / WhatsApp: 0307 0430350</div>${t?`<div class=ttl>${t}</div>`:''}</div><div class=dl></div>`;
 const rr=(a,b,c)=>`<div class="rr ${c||''}"><span>${a}</span><span>${b}</span></div>`;
@@ -187,7 +187,7 @@ function prep(){const a=stats(rp.v);doc(head((rp.k=='d'?'DAY END':'MONTH END')+'
 /* ---- settings ---- */
 function set(){return `<h3>Settings</h3><div class=card><div class=row><span>Login</span><span class=mu>Fixed (developer set)</span></div><div class=row><span>Low-stock alert (pieces)</span><input type=number inputmode=numeric value="${D.set.lo}" style="width:80px" onchange="D.set.lo=+this.value||0;save()"></div><div class=row><span>Theme</span><button class=b3 onclick="D.set.theme={auto:'light',light:'dark',dark:'auto'}[D.set.theme];document.documentElement.dataset.t=D.set.theme;save();show('set')">${D.set.theme}</button></div></div>
 <div class=card><h3>Backup</h3><p class=mu>Only the latest 6 months of data are kept (bills with unpaid credit are never removed). Please export a backup once a week.</p><div class=r><button onclick=bk()>Export backup</button><button onclick="$('#fi').click()">Import backup</button></div><input type=file id=fi accept=".json" style="display:none" onchange=imp(this)></div>
-<button class="bd w" onclick="if(confirm('ALL data will be erased!')&&confirm('Are you sure? Export a backup first.')){localStorage.removeItem(K);location.reload()}">Erase all data</button><footer>Etihad POS v2 · Developed by Shahzaman</footer>`}
+<button class="bd w" onclick="if(confirm('ALL data will be erased!')&&confirm('Are you sure? Export a backup first.')){localStorage.removeItem(K);location.reload()}">Erase all data</button><footer>Etihad POS v2 · Developed by Ahmad Qazafi</footer>`}
 function bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='etihad-pos-backup-'+ymd()+'.json';a.click()}
 function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.p||!x.s)throw 0;if(confirm('This will replace all current data. Continue?')){D=x;save();show('home')}}catch(e){alert('Invalid backup file')}};r.readAsText(f)}
 const UH='222eccb4d28280ef1425d98c8f46429d2373ef2987f753663e531b9b8b3e8e9b',AH='ccded41e030f09858e68c18357f0d75a9b20da4bb77cad9997ee366c9755ec66';
